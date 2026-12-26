@@ -1,0 +1,31 @@
+[package]
+name = "rdv-proto-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+repository = "https://github.com/fakeshadow/rdv-proto-rs"
+authors = ["fakeshadow <everestshadow@gmail.com>"]
+description = "Reusable PRUDPv0 transport, wire codecs, and Ubisoft Rendez-Vous (RDV) SDK-branch modules."
+
+[features]
+default = []
+twofish = ["dep:twofish", "dep:cbc", "dep:cipher"]
+
+[dependencies]
+peer-nat-core = "0.1"
+cbc = { version = "=0.1.2", optional = true }
+cipher = { version = "=0.4.4", optional = true }
+flate2 = "=1.1.9"
+hmac = "=0.12.1"
+md-5 = "=0.10.6"
+rc4 = "=0.1.0"
+sha2 = "=0.10.9"
+thiserror = "=2.0.20"
+twofish = { version = "=0.7.1", optional = true }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+overflow-checks = true
